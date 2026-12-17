@@ -15,9 +15,14 @@ def create_dataloaders(
     """
     Download KMNIST and create training, validation,
     and test DataLoaders.
+
+    Dataset split:
+        Training:   54,000 images
+        Validation:  6,000 images
+        Test:       10,000 images
     """
 
-    # Convert images into PyTorch tensors with values in [0, 1].
+    # Convert images into tensors with pixel values in [0, 1].
     transform = transforms.ToTensor()
 
     # Load the official training dataset.
@@ -36,12 +41,16 @@ def create_dataloaders(
         transform=transform,
     )
 
-    # Split the official training dataset into train and validation.
+    # Calculate training and validation sizes.
     validation_size = int(
         len(full_train_dataset) * validation_ratio
     )
-    training_size = len(full_train_dataset) - validation_size
 
+    training_size = (
+        len(full_train_dataset) - validation_size
+    )
+
+    # Create a reproducible random split.
     generator = torch.Generator().manual_seed(random_seed)
 
     train_dataset, validation_dataset = random_split(
@@ -76,6 +85,7 @@ def create_dataloaders(
 
 
 if __name__ == "__main__":
+
     train_loader, validation_loader, test_loader = (
         create_dataloaders()
     )
@@ -84,8 +94,15 @@ if __name__ == "__main__":
     print("Validation samples:", len(validation_loader.dataset))
     print("Test samples:", len(test_loader.dataset))
 
+    # Inspect one batch.
     images, labels = next(iter(train_loader))
 
     print("Batch image shape:", images.shape)
     print("Batch label shape:", labels.shape)
-    print("Pixel range:", images.min().item(), "to", images.max().item())
+
+    print(
+        "Pixel range:",
+        images.min().item(),
+        "to",
+        images.max().item(),
+    )
