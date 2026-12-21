@@ -16,12 +16,14 @@ class BaselineCNN(nn.Module):
         )
 
         # Activation and pooling
-        self.relu = nn.ReLU()
-        self.pool = nn.MaxPool2d(kernel_size=2, stride=2)
+        self.relu = nn.ReLU() #Replaces negative values with zero.
+        self.pool = nn.MaxPool2d(kernel_size=2, stride=2) 
+        #Reduces image dimensions while keeping important features.
 
         # Fully connected classification layer
         self.fc = nn.Linear(
-            in_features=8 * 14 * 14,
+            in_features=8 * 14 * 14, #Flatten: 1,568 features
+            #Converts the feature maps into a one-dimensional vector.
             out_features=num_classes
         )
 
@@ -54,6 +56,6 @@ if __name__ == "__main__":
     print("\nModel Architecture:")
     print(model)
 
-    print("\nTrainable parameters:")
+    print("\nTrainable parameters:") #15,770 trainable parameters
     for name, parameter in model.named_parameters():
         print(f"{name}: {parameter.numel()} parameters")

@@ -28,8 +28,8 @@ class ModifiedCNN(nn.Module):
 
         # Fully connected classification layer
         self.fc = nn.Linear(
-            in_features=16 * 7 * 7,
-            out_features=num_classes
+            in_features=16 * 7 * 7, 
+            out_features=num_classes  #Flatten: 784 features
         )
 
     def forward(self, x):
@@ -66,6 +66,6 @@ if __name__ == "__main__":
     print("\nModel Architecture:")
     print(model)
 
-    print("\nTrainable parameters:")
+    print("\nTrainable parameters:") #9,098 trainable parameters
     for name, parameter in model.named_parameters():
         print(f"{name}: {parameter.numel()} parameters")

@@ -26,7 +26,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 MODELS_DIR = PROJECT_ROOT / "models"
 
 RANDOM_SEED = 42
-BATCH_SIZE = 64
+BATCH_SIZE = 64  #model receives a batch of 64 images.
 LEARNING_RATE = 0.001
 NUM_EPOCHS = 5
 DEVICE = torch.device("cpu")
@@ -73,6 +73,7 @@ def train_one_epoch(model, train_loader, criterion, optimizer, device):
         predictions = outputs.argmax(dim=1)
         correct_predictions += (predictions == labels).sum().item()
         total_samples += batch_size
+#The loss function measures the difference between predictions and actual labels.
 
     epoch_loss = running_loss / total_samples
     epoch_accuracy = correct_predictions / total_samples
@@ -128,7 +129,7 @@ def train_model(
     and save the checkpoint with the lowest validation loss.
     """
     model = model.to(device)
-    criterion = nn.CrossEntropyLoss()
+    criterion = nn.CrossEntropyLoss() #Loss function
     optimizer = optim.Adam(model.parameters(), lr=learning_rate)
 
     best_val_loss = float("inf")
